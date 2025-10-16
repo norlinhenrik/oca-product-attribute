@@ -14,14 +14,14 @@
                             nolabel="1"
                             context="{'show_attribute': False}"
                         >
-                            <tree editable="bottom" default_order="sequence, id">
+                            <list editable="bottom" default_order="sequence, id">
                                 <field name="sequence" widget="handle" />
                                 <field name="product_id" invisible="1" />
                                 <field name="ingredient_id" />
                                 <field name="allergen_id" optional="show" />
                                 <field name="scientific_name" optional="show" />
                                 <field name="percentage" />
-                            </tree>
+                            </list>
                         </field>
                     </group>
                     <group>
@@ -42,24 +42,21 @@
         <field name="inherit_id" ref="product.product_template_only_form_view" />
         <field name="arch" type="xml">
             <page name="inventory" position="after">
-                <page
-                    string="Ingredients"
-                    attrs="{'invisible': [['product_variant_count', '!=', 1]]}"
-                >
+                <page string="Ingredients" invisible="product_variant_count != 1">
                     <group>
                         <field
                             name="ingredient_ids"
                             nolabel="1"
                             context="{'show_attribute': False}"
                         >
-                            <tree editable="bottom" default_order="sequence, id">
+                            <list editable="bottom" default_order="sequence, id">
                                 <field name="sequence" widget="handle" />
                                 <field name="product_id" invisible="1" />
                                 <field name="ingredient_id" />
                                 <field name="allergen_id" optional="show" />
                                 <field name="scientific_name" optional="show" />
                                 <field name="percentage" />
-                            </tree>
+                            </list>
                         </field>
                     </group>
                     <group>

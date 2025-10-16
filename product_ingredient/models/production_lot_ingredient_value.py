@@ -10,7 +10,7 @@ class ProductionLotIngredientValue(models.Model):
     _order = "sequence, id"
 
     sequence = fields.Integer()
-    lot_id = fields.Many2one(comodel_name="stock.production.lot")
+    lot_id = fields.Many2one(comodel_name="stock.lot")
     # product_id = fields.Many2one(related='lot_id.product_id')
     ingredient_id = fields.Many2one(comodel_name="product.ingredient")
     scientific_name = fields.Char(related="ingredient_id.scientific_name")
